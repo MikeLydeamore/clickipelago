@@ -89,7 +89,9 @@ function startMusic(){
 // ---------- sound effects ----------
 let lastKill=0;
 const fx = {
-  kill(){ const t=ctx.currentTime; if (t-lastKill<0.06) return; lastKill=t; tone(sfxBus,t,mtof(88),0.06,{type:"triangle",vol:0.25}); tone(sfxBus,t+0.055,mtof(93),0.12,{type:"triangle",vol:0.22}); tone(sfxBus,t,mtof(100),0.05,{type:"sine",vol:0.06}); },
+  kill(){ const t=ctx.currentTime; if (t-lastKill<0.06) return; lastKill=t; const n=[60,62,64,67][Math.floor(Math.random()*4)];
+    tone(sfxBus,t,150,0.07,{type:"sine",vol:0.3,slide:0.45,release:0.05});
+    tone(sfxBus,t,mtof(n),0.05,{type:"triangle",vol:0.16,cutoff:1600,release:0.08}); tone(sfxBus,t+0.05,mtof(n+7),0.06,{type:"triangle",vol:0.14,cutoff:1600,release:0.16}); },
   click(){ const t=ctx.currentTime; noise(sfxBus,t,0.04,{vol:0.12,type:"bandpass",freq:2500,q:1.2}); tone(sfxBus,t,180,0.05,{type:"sine",vol:0.12,slide:0.5}); },
   zone(){ const t=ctx.currentTime; [67,72,76,79].forEach((n,i)=>tone(sfxBus,t+i*0.06,mtof(n),0.09,{type:"square",vol:0.09,cutoff:3000})); noise(sfxBus,t,0.25,{vol:0.06,type:"bandpass",freq:800,sweep:4}); },
   area(){ const t=ctx.currentTime; [60,64,67,72,76,79,84].forEach((n,i)=>tone(sfxBus,t+i*0.07,mtof(n),0.14,{type:"square",vol:0.08,cutoff:3200})); [72,76,79].forEach(n=>tone(sfxBus,t+0.5,mtof(n),0.6,{type:"triangle",vol:0.1,release:0.3})); },
