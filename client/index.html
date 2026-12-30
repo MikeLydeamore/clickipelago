@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clickipelago</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito:wght@600;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <div class="top wood">
+    <div class="logo display">Clickipelago<small>an idle adventure for Archipelago</small></div>
+    <div class="zonebar">
+      <button class="arrow" id="zPrev" title="Previous zone">◀</button>
+      <div class="zones" id="zones"></div>
+      <button class="arrow" id="zNext" title="Next zone">▶</button>
+    </div>
+    <div class="conn" id="sConn">Not connected</div>
+    <div class="sndbtns"><button class="arrow snd" id="musicBtn" title="Music on/off">♪</button><button class="arrow snd" id="sfxBtn" title="Sound effects on/off">🔊</button></div>
+  </div>
+
+  <div class="left wood">
+    <div class="tabs">
+      <button class="tab on" data-tab="heroes">Heroes</button>
+      <button class="tab" data-tab="ancients">Ancients</button>
+      <button class="tab" data-tab="ascend">Ascend</button>
+      <button class="tab" data-tab="ap">Archipelago</button>
+    </div>
+    <div class="panel parch" id="tab-heroes">
+      <div class="buyamt">Buy <span id="buyAmts" style="display:flex;gap:4px"></span></div>
+      <div id="heroList"></div>
+    </div>
+    <div class="panel parch" id="tab-ancients" hidden>
+      <div class="soulbox"><span id="soulIco"></span><div><b id="sSouls2">0</b> Hero Souls<div style="font-size:12px;opacity:.85">Each unspent soul: <span id="soulPct">+10%</span> DPS</div></div></div>
+      <p class="muted">Each Progressive Ancient from the multiworld awakens the next Ancient. Spend Hero Souls to level them up. Levels last forever.</p>
+      <div id="ancList"></div>
+    </div>
+    <div class="panel parch" id="tab-ascend" hidden>
+      <div class="ascbox">
+        <div style="font-weight:800">Ascend now for</div>
+        <div class="big" id="aGain">0</div>
+        <div style="font-weight:800">Hero Souls</div>
+      </div>
+      <button class="btn purple" id="ascendBtn" style="width:100%">✨ Ascend</button>
+      <p class="muted" id="aNote"></p>
+      <p class="muted">Ascending sends you back to zone 1 and resets gold and hero levels. You keep your Hero Souls and everything the multiworld gave you: heroes, gates, Ancients, skills and boosts.</p>
+      <p>Highest zone this run: <b id="aHigh">1</b><br>Highest zone ever (this seed): <b id="aHighEver">0</b><br>Boss souls collected this run: <b id="aPending">0</b><br>Ascensions: <b id="aCount">0</b></p>
+      <p class="muted">Bosses from zone 15 on drop Hero Souls the first time you beat them each run. The badge above each boss shows how many. Later bosses drop more.</p>
+      <div id="aChecks"></div>
+    </div>
+    <div class="panel parch" id="tab-ap" hidden>
+      <div id="apForm">
+        <h3>Connect to Archipelago</h3>
+        <div class="row"><label>Server</label><input id="apHost" placeholder="archipelago.gg:38281"></div>
+        <div class="row"><label>Slot name</label><input id="apSlot" placeholder="Your player name"></div>
+        <div class="row"><label>Password</label><input id="apPass" type="password" placeholder="(optional)"></div>
+        <div class="row"><button class="btn green" id="apConnect">Connect</button><button class="btn" id="apDemo">Offline demo</button></div>
+        <p class="muted">The offline demo shuffles your own items locally so you can play without hosting a multiworld. Progress saves in this browser.</p>
+        <p class="muted" id="httpsNote" hidden>This page is served over https, so it can only reach servers with secure websockets (like archipelago.gg or localhost). For a server without TLS, download the game file and open it locally.</p>
+      </div>
+      <div id="apOn" hidden>
+        <div class="status ok" id="apStatus"></div>
+        <div class="row"><input id="apSay" placeholder="Chat, or !hint item name. Press Enter."></div>
+        <div class="row"><button class="btn" id="apDisconnect">Disconnect</button></div>
+      </div>
+      <h3>Items received</h3>
+      <div id="invList" class="muted"></div>
+      <h3>Display</h3>
+      <div class="row"><label>Numbers</label><select id="numFmt" style="font:inherit;padding:6px;border-radius:8px;border:2px solid var(--ink2);background:#fffaf0"><option value="letters">Letters (1.08Qa)</option><option value="sci">Scientific (1.084e46)</option></select></div>
+      <h3>Save</h3>
+      <button class="btn" id="resetBtn">Wipe this save</button>
+    </div>
+  </div>
+
+  <div class="scene" id="scene">
+    <div class="bg" id="bg"></div>
+    <div class="areaname" id="areaname"></div>
+    <div class="hud"><div class="goldbig" id="goldbig"><span id="goldIco"></span><span id="sGold">0</span></div><div class="dpsline"><span id="sDps">0</span> DPS · <span id="sClick">1</span> per click</div></div>
+    <label class="autop"><input type="checkbox" id="autoProg"> Auto-progress</label>
+    <div class="skills" id="skills"></div>
+    <div class="mon-wrap" id="monwrap"><div class="plate"><div id="soulbadge"></div><div class="mname" id="mname"></div><div class="hpbar"><div id="hpfill"></div><span id="hptext"></span></div><div class="timerbar" id="timerbar" hidden><div id="timerfill"></div></div></div><div class="mon" id="mon"></div></div>
+    <div class="kills" id="kills"></div>
+    <div class="toastbox" id="toasts"></div>
+  </div>
+  <div class="log parch" id="log"></div>
+</div>
+<div class="banner" id="banner" hidden><div class="parch" id="bannerBody"></div></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

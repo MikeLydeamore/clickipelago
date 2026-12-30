@@ -1,0 +1,16 @@
+{
+  "name": "clickipelago-client",
+  "private": true,
+  "type": "module",
+  "description": "Build and lint tooling for the Clickipelago browser game.",
+  "scripts": {
+    "build": "python3 client/build.py",
+    "lint": "eslint client/js",
+    "dev": "python3 client/build.py --data-only && python3 -m http.server 8000 -d client"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "eslint": "^9.17.0",
+    "globals": "^15.14.0"
+  }
+}
