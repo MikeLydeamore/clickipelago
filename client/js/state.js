@@ -14,7 +14,7 @@ export function freshState() {
     // lifetime
     highEver: 0, souls: 0, soulsEarned: 0, ancLv: {}, ascensions: 0,
     received: [],   // every item id received from the server, in order
-    applied: 0,     // how many of `received` have had their one-shot effect (gold, souls, traps) applied
+    applied: 0,     // how many of `received` have had their one-shot effect (gold, echoes, traps) applied
     checked: [],    // location ids already sent
     goalDone: false, enraged: 0,
     skillCd: {}, skillOn: {}, lastTick: Date.now(),

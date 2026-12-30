@@ -66,8 +66,8 @@ export const render = {
     const z = S.zone, el = $("soulbadge"), n = bossSouls(z);
     if (!isBossZone(z) || n <= 0) { el.innerHTML = ""; return; }
     el.innerHTML = S.bossClaimed[z]
-      ? `<span class="soulbadge claimed">${ART.soulIcon} souls already claimed this run</span>`
-      : `<span class="soulbadge">${ART.soulIcon} +${n} Hero Soul${n > 1 ? "s" : ""} on kill</span>`;
+      ? `<span class="soulbadge claimed">${ART.soulIcon} echoes already claimed this run</span>`
+      : `<span class="soulbadge">${ART.soulIcon} +${n} Hero Echo${n > 1 ? "es" : ""} on kill</span>`;
   },
 
   dying() { if (off()) return; const el = $("mon"); el.classList.remove("spawn", "hit"); el.classList.add("dying"); this.monster(); },
@@ -85,7 +85,7 @@ export const render = {
       : `Monsters ${Math.min(BAL.KILLS_PER_ZONE, S.kills[S.zone] || 0)} / ${BAL.KILLS_PER_ZONE}`;
   },
 
-  /** Floating "+gold", "+souls" and click-damage numbers. */
+  /** Floating "+gold", "+echoes" and click-damage numbers. */
   floater(cls, html, x, y) {
     if (off()) return;
     const p = document.createElement("div");
@@ -158,7 +158,7 @@ export const render = {
     const h = DATA.ancients.map(n => {
       const have = D.ancients.has(n), l = S.ancLv[n] || 0, max = ANC_DEFS[n].max;
       if (!have) {
-        const when = DATA.ancients.indexOf(n) === D.ancCount ? "Awakens with your next Progressive Ancient" : "Awakens with a later Progressive Ancient";
+        const when = DATA.ancients.indexOf(n) === D.ancCount ? "Awakens with your next Progressive Lord" : "Awakens with a later Progressive Lord";
         return `<div class="anc locked"><div class="ic">${ART.ancientIcon(n)}</div><div><div class="nm display" style="font-size:16px">${esc(n)}</div><div class="muted">🔒 ${when} · ${ANC_DEFS[n].next} per level</div></div><div></div></div>`;
       }
       const atMax = max && l >= max;
@@ -174,7 +174,7 @@ export const render = {
     $("aGain").textContent = fmt(soulsForAscend()); $("aCount").textContent = S.ascensions;
     $("ascendBtn").disabled = soulsForAscend() <= 0;
     $("aNote").textContent = S.highRun < BAL.ASCEND_MIN
-      ? `Reach zone ${BAL.ASCEND_MIN} to unlock ascension. Your boss souls so far will be waiting.`
+      ? `Reach zone ${BAL.ASCEND_MIN} to unlock ascension. Your boss echoes so far will be waiting.`
       : "Tip: ascend when you hit a wall you can't farm past.";
     if (!S.ascensionChecks) { $("aChecks").innerHTML = ""; return; }
     const zones = DATA.ascZones.filter(z => z < S.goal);

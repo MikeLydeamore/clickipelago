@@ -1,4 +1,4 @@
-// Things the player does: level heroes, level Ancients, ascend, use skills.
+// Things the player does: level heroes, level Lords, ascend, use skills.
 import { DATA } from "./data.generated.js";
 import { ANC_DEFS, SKILL_DEFS, CLOCK } from "./config.js";
 import { S, D } from "./state.js";
@@ -26,7 +26,7 @@ export function buyHero(i, amt) {
   return true;
 }
 
-/** Spend souls on the next level of an Ancient. Level n costs n souls. */
+/** Spend echoes on the next level of a Lord. Level n costs n echoes. */
 export function levelAncient(n) {
   if (!D.ancients.has(n)) return false;
   const l = S.ancLv[n] || 0, max = ANC_DEFS[n].max;
@@ -37,7 +37,7 @@ export function levelAncient(n) {
   return true;
 }
 
-/** Ascend: collect boss souls, send ascension checks, reset the run. (The UI asks for confirmation first.) */
+/** Ascend: collect boss echoes, send ascension checks, reset the run. (The UI asks for confirmation first.) */
 export function ascend() {
   const gain = soulsForAscend();
   if (gain <= 0) return false;
@@ -49,7 +49,7 @@ export function ascend() {
   S.levels = heroTiers.map((_, i) => i === 0 ? 1 : 0);
   S.auto = true;
   spawn();
-  log(`✨ <b>Ascended!</b> +${gain} Hero Souls.`);
+  log(`✨ <b>Ascended!</b> +${gain} Hero Echoes.`);
   render.all(); save();
   return true;
 }
@@ -58,7 +58,7 @@ export function useSkill(n) {
   if (!D.skills.has(n)) return false;
   const now = CLOCK.now();
   if ((S.skillCd[n] || 0) > now) return false;
-  if (n === "Energize") for (const k in S.skillCd) if (k !== "Energize") S.skillCd[k] = 0;
+  if (n === "Refresh") for (const k in S.skillCd) if (k !== "Refresh") S.skillCd[k] = 0;
   S.skillOn[n] = now + SKILL_DEFS[n].dur * 1000;
   S.skillCd[n] = now + SKILL_DEFS[n].cd * 1000;
   render.skills();

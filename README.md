@@ -1,7 +1,7 @@
 # Clickipelago
 
 An idle clicker game (in the spirit of the classic hero-hiring clickers) built for the
-[Archipelago](https://archipelago.gg) multiworld randomizer. Zone gates, heroes and Ancients are
+[Archipelago](https://archipelago.gg) multiworld randomizer. Zone gates, heroes and Lords are
 scattered across the multiworld; clearing zones, levelling heroes and ascending send checks.
 
 Two parts:
@@ -31,12 +31,12 @@ client/
   build.py           generates data.generated.js, bundles js/ with esbuild, inlines into dist/clickipelago.html
   js/
     main.js          entry point: wiring buttons, the game loop, test hooks (window.CK)
-    config.js        tunable constants (BAL), skill/Ancient definitions, hero bios
-    formulas.js      pure formulas: HP curve, hero stats, level costs and multipliers, boss souls
+    config.js        tunable constants (BAL), skill/Lord definitions, hero bios
+    formulas.js      pure formulas: HP curve, hero stats, level costs and multipliers, boss echoes
     state.js         the save (S), item-derived values (D), session info
     stats.js         values computed from state: DPS, click damage, gold, boss timer, zone limit
     combat.js        monsters, damage, kills, boss timer, tick()
-    actions.js       level heroes, level Ancients, ascend, use skills
+    actions.js       level heroes, level Lords, ascend, use skills
     checks.js        sending location checks and the goal
     items.js         receiving items and applying their effects
     apclient.js      the Archipelago network client

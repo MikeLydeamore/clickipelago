@@ -66,7 +66,7 @@ export function demoGenerate(goal, seed) {
     let n;
     if (extras.length) n = extras.pop();
     else if (rnd() < 0.1) n = DATA.traps[Math.floor(rnd() * 2)];
-    else { const r = rnd(); n = r < 0.5 ? "Bag of Gold" : r < 0.7 ? "Hero Soul" : "DPS Boost"; }
+    else { const r = rnd(); n = r < 0.5 ? "Bag of Gold" : r < 0.7 ? "Hero Echo" : "DPS Boost"; }
     placements[l.id] = DATA.itemId[n];
   }
   return { placements };

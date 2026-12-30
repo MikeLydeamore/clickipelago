@@ -1,7 +1,7 @@
 """Balance bot: plays the real game code headlessly in Chrome and reports how long goals take.
 
 It loads dist/clickipelago.html and uses the window.CK test hooks to start a headless offline-demo game with a fake clock,
-then loops: tick the game, click at a fixed rate, buy the best upgrade per gold, use skills, spend souls,
+then loops: tick the game, click at a fixed rate, buy the best upgrade per gold, use skills, spend echoes,
 and ascend when progress stalls. Times are in-game minutes, so a 10-hour game simulates in a few minutes.
 
 Usage:  pip install playwright && playwright install chromium
@@ -39,14 +39,14 @@ BOT = r"""
       C.buyHero(best.i, best.n);
     }
   };
-  // Spend souls on Ancients, keeping a reserve (unspent souls also boost DPS).
+  // Spend echoes on Lords, keeping a reserve (unspent echoes also boost DPS).
   const spend = () => {
     for (let k = 0; k < 200; k++) {
       let did = false;
       for (const n of C.DATA.ancients) {
         if (!D.ancients.has(n)) continue;
         const c = (S.ancLv[n] || 0) + 1;
-        if (n === "Ancient of Time" && c > 10) continue;
+        if (n === "Lord of Time" && c > 10) continue;
         if (S.souls - c >= c*2 || (S.souls >= c && c <= 3)) { if (C.levelAncient(n)) did = true; }
       }
       if (!did) break;
@@ -61,7 +61,7 @@ BOT = r"""
     if (S.highEver > lastBest) { lastBest = S.highEver; for (const m of cfg.marks) if (S.highEver >= m && marks[m] == null) marks[m] = Math.round(T/60); }
     if (S.highRun > runBest) { runBest = S.highRun; runBestT = T; }
     if (S.goalDone) break;
-    // Ascend after `stuck` seconds without progress this run, if it pays at least 30% more souls.
+    // Ascend after `stuck` seconds without progress this run, if it pays at least 30% more echoes.
     if (T - runBestT > cfg.stuck && C.soulsForAscend() > 0 && C.soulsForAscend() >= Math.max(1, S.souls*0.3)) {
       ascT.push([Math.round(T/60), S.highRun, C.soulsForAscend()]); C.ascend(); runBest = 0; runBestT = T;
     }

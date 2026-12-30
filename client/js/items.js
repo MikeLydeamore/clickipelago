@@ -43,8 +43,8 @@ function applyItemEffects() {
     if (n === "Bag of Gold") {
       const g = Math.floor(monsterGold(Math.max(1, S.highRun)) * BAL.BAG_KILLS * goldMult());
       S.gold += g; toast(`💰 Bag of Gold: +${fmt(g)} gold`);
-    } else if (n === "Hero Soul") {
-      S.souls += BAL.SOUL_ITEM; toast(`👻 +${BAL.SOUL_ITEM} Hero Soul${BAL.SOUL_ITEM > 1 ? "s" : ""}`);
+    } else if (n === "Hero Echo") {
+      S.souls += BAL.SOUL_ITEM; toast(`👻 +${BAL.SOUL_ITEM} Hero Echo${BAL.SOUL_ITEM > 1 ? "es" : ""}`);
     } else if (n === "Tax Collector Trap") {
       S.gold = Math.floor(S.gold * 0.75); toast("💸 The Tax Collector took 25% of your gold!");
     } else if (n === "Enraged Boss Trap") {

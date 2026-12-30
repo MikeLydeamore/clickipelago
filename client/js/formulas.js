@@ -1,5 +1,5 @@
 // Pure game formulas that don't depend on the save: monster HP curve, hero stats, levelling costs,
-// level multipliers and boss souls. Nothing here reads or changes game state.
+// level multipliers and boss echoes. Nothing here reads or changes game state.
 import { DATA } from "./data.generated.js";
 import { BAL } from "./config.js";
 
@@ -68,5 +68,5 @@ export function maxAfford(i, l, gold) {
   return n;
 }
 
-/** Hero souls a boss in zone z drops the first time you beat it each run. */
+/** Hero echoes a boss in zone z drops the first time you beat it each run. */
 export function bossSouls(z) { return z < 15 ? 0 : Math.ceil(Math.pow((z - 10) / 10, BAL.SOUL_EXP)); }

@@ -14,9 +14,9 @@ export function zoneDone(z) { return (S.kills[z] || 0) >= needKills(z); }
 export function maxZoneAllowed() { return Math.min(S.goal, 10 * (D.gates + 1)); }
 
 export function skillActive(n) { return (S.skillOn[n] || 0) > CLOCK.now(); }
-/** Level of an Ancient, or 0 if it hasn't awakened yet. */
+/** Level of a Lord, or 0 if it hasn't awakened yet. */
 export function anc(n) { return D.ancients.has(n) ? (S.ancLv[n] || 0) : 0; }
-export function soulPct() { return 0.10 + 0.01 * anc("Ancient of Souls"); }
+export function soulPct() { return 0.10 + 0.01 * anc("Lord of Echoes"); }
 export function heroUnlocked(i) { return i === 0 || i <= D.heroCount; }
 
 /** Hero DPS before global multipliers. Pip auto-attacks once a second for his click damage. */
@@ -26,20 +26,20 @@ export function rawHeroDps() {
   return d;
 }
 export function globalMult() {
-  return (1 + soulPct() * S.souls) * (1 + 0.25 * anc("Ancient of Might")) * Math.pow(1 + BAL.BOOST, D.boosts);
+  return (1 + soulPct() * S.souls) * (1 + 0.25 * anc("Lord of Might")) * Math.pow(1 + BAL.BOOST, D.boosts);
 }
-export function dps() { return rawHeroDps() * globalMult() * (skillActive("Powersurge") ? 2 : 1); }
+export function dps() { return rawHeroDps() * globalMult() * (skillActive("Double Deeps") ? 2 : 1); }
 export function clickDmg() {
-  const f = anc("Ancient of Fingers");
+  const f = anc("Lord of Fingers");
   return S.levels[0] * lvlMult(S.levels[0]) * (1 + 0.5 * f) * globalMult() + dps() * 0.01 * f;
 }
-export function goldMult() { return (1 + 0.25 * anc("Ancient of Greed")) * (skillActive("Golden Touch") ? 2 : 1); }
+export function goldMult() { return (1 + 0.25 * anc("Lord of Greed")) * (skillActive("Coin Drop") ? 2 : 1); }
 export function bossTime() {
-  let t = BAL.BOSS_TIME + 3 * Math.min(10, anc("Ancient of Time"));
+  let t = BAL.BOSS_TIME + 3 * Math.min(10, anc("Lord of Time"));
   if (S.enraged > 0) t /= 2;
   return t;
 }
 export function soulsForAscend() {
   if (S.highRun < BAL.ASCEND_MIN) return 0;
-  return Math.floor(S.pendingSouls * (1 + 0.1 * anc("Ancient of Souls")));
+  return Math.floor(S.pendingSouls * (1 + 0.1 * anc("Lord of Echoes")));
 }

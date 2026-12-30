@@ -40,7 +40,7 @@ class ClickipelagoWeb(WebWorld):
 class ClickipelagoWorld(World):
     """
     An idle clicker about heroes, zones, bosses and ascensions. Zone gates, heroes and
-    Ancients are scattered across the multiworld; clearing zones sends checks.
+    Lords are scattered across the multiworld; clearing zones sends checks.
     """
     game = GAME
     web = ClickipelagoWeb()

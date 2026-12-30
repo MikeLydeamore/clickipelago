@@ -25,7 +25,7 @@ BEATABLE = """
         if (got.has(l.id) || l.band > mb || (l.needHeroes && inv.h < l.needHeroes)) continue;
         got.add(l.id); changed = true;
         const n = C.DATA.itemById[demo.placements[l.id]];
-        if (n === C.DATA.gate) inv.g++; else if (n === "Progressive Hero") inv.h++; else if (n === "Progressive Ancient") inv.a++;
+        if (n === C.DATA.gate) inv.g++; else if (n === "Progressive Hero") inv.h++; else if (n === "Progressive Lord") inv.a++;
       }
       if (!changed && mb < bands - 1) fails++;
     }

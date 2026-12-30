@@ -31,7 +31,7 @@ function kill() {
   S.kills[z] = (S.kills[z] || 0) + 1;
   const wasBossFight = S.bossLeft !== null;
   if (wasBossFight && S.enraged > 0) S.enraged--;
-  if (isBossZone(z) && !S.bossClaimed[z]) {           // boss souls: first kill per run only
+  if (isBossZone(z) && !S.bossClaimed[z]) {           // boss echoes: first kill per run only
     S.bossClaimed[z] = true;
     const bs = bossSouls(z);
     if (bs > 0) { S.pendingSouls += bs; render.soulPop(bs); SND.play("souls"); }
@@ -80,7 +80,7 @@ export function clickMonster() {
  * with a bulk-farming fallback if that would take too many steps.
  */
 export function tick(dt) {
-  if (skillActive("Clickstorm")) damage(clickDmg() * 10 * dt);
+  if (skillActive("Auto Click")) damage(clickDmg() * 10 * dt);
   let d = dps(), guard = 0;
   while (dt > 1e-9 && guard++ < 20000) {
     if (S.respawn > 0) {

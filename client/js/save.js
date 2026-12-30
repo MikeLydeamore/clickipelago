@@ -27,7 +27,7 @@ export function loadSave(key) {
   spawn();
 }
 
-/** Older saves had no boss-soul tracking: rebuild it from the zones already cleared this run. */
+/** Older saves had no boss-echo tracking: rebuild it from the zones already cleared this run. */
 function migrate() {
   S.monHp = null; S.respawn = 0; S.v = 3; S.bossClaimed = {}; S.pendingSouls = 0;
   for (let z = 5; z <= S.highRun; z += 5) if (S.kills[z]) { S.bossClaimed[z] = true; S.pendingSouls += bossSouls(z); }
@@ -40,6 +40,6 @@ function grantOfflineGold() {
   const capped = Math.min(away, 12 * 3600);
   const z = isBossZone(S.zone) && !zoneDone(S.zone) ? Math.max(1, S.zone - 1) : S.zone;
   const d = rawHeroDps() * globalMult();
-  const g = d > 0 ? Math.floor(capped / (monsterHp(z) / d + BAL.RESPAWN) * monsterGold(z) * (1 + 0.25 * anc("Ancient of Greed"))) : 0;
+  const g = d > 0 ? Math.floor(capped / (monsterHp(z) / d + BAL.RESPAWN) * monsterGold(z) * (1 + 0.25 * anc("Lord of Greed"))) : 0;
   if (g > 0) { S.gold += g; log(`💤 While you were away (${fmtTime(capped)}) your heroes farmed <b>${fmt(g)}</b> gold.`); }
 }

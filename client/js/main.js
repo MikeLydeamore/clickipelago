@@ -56,7 +56,7 @@ $("zNext").onclick = () => { S.respawn = 0; setZone(S.zone + 1); };
 $("autoProg").onchange = e => { S.auto = e.target.checked; };
 $("ascendBtn").onclick = () => {
   const gain = stats.soulsForAscend();
-  if (gain > 0 && confirm(`Ascend for ${gain} Hero Souls? Your zone, gold and hero levels will reset.`)) ascend();
+  if (gain > 0 && confirm(`Ascend for ${gain} Hero Echoes? Your zone, gold and hero levels will reset.`)) ascend();
 };
 
 // ---------- Archipelago tab ----------

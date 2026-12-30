@@ -11,14 +11,14 @@ HEROES = [
     "Grimbelle the Hexweaver", "Cindra Emberheart", "Nyx Starveil", "Rexen Sunmane",
 ]
 HERO_ZONES = [11, 21, 31, 41, 51, 61, 71, 81, 91, 101, 111, 131, 151, 181, 211, 251, 301, 361, 431]
-# Ancients awaken in this order, one per Progressive Ancient.
-ANCIENTS = ["Ancient of Might", "Ancient of Greed", "Ancient of Time", "Ancient of Souls", "Ancient of Fingers"]
+# Lords awaken in this order, one per Progressive Lord.
+ANCIENTS = ["Lord of Might", "Lord of Greed", "Lord of Time", "Lord of Echoes", "Lord of Fingers"]
 ANCIENT_ZONES = [61, 71, 81, 91, 101]
-SKILLS = ["Clickstorm", "Powersurge", "Golden Touch", "Energize"]
+SKILLS = ["Auto Click", "Double Deeps", "Coin Drop", "Refresh"]
 GATE = "Progressive Zone Gate"
 PROG_HERO = "Progressive Hero"
-PROG_ANCIENT = "Progressive Ancient"
-FILLER = ["Bag of Gold", "Hero Soul", "DPS Boost"]
+PROG_ANCIENT = "Progressive Lord"
+FILLER = ["Bag of Gold", "Hero Echo", "DPS Boost"]
 TRAPS = ["Tax Collector Trap", "Enraged Boss Trap"]
 
 ITEM_NAMES = [GATE, PROG_HERO, PROG_ANCIENT] + SKILLS + FILLER + TRAPS

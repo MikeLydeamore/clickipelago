@@ -11,25 +11,25 @@ export const BAL = {
   BOSS_TIME: 30,        // seconds
   RESPAWN: 0.4,         // seconds between monsters (shortened by overkill)
   ASCEND_MIN: 30,       // zone needed before you can ascend
-  SOUL_EXP: 1.3,        // boss souls = ceil(((zone-10)/10)^SOUL_EXP)
+  SOUL_EXP: 1.3,        // boss echoes = ceil(((zone-10)/10)^SOUL_EXP)
   BAG_KILLS: 10,        // Bag of Gold = 10 kills' worth of gold
-  SOUL_ITEM: 1,         // Hero Soul item gives 1 soul
+  SOUL_ITEM: 1,         // Hero Echo item gives 1 echo
   BOOST: 0.03,          // DPS Boost item = +3% (multiplicative)
 };
 
 export const SKILL_DEFS = {
-  "Clickstorm":   { dur: 30, cd: 600,  desc: "10 auto-clicks per second for 30s" },
-  "Powersurge":   { dur: 30, cd: 600,  desc: "Double DPS for 30s" },
-  "Golden Touch": { dur: 30, cd: 600,  desc: "Double gold for 30s" },
-  "Energize":     { dur: 0,  cd: 3600, desc: "Reset your other skills' cooldowns" },
+  "Auto Click":   { dur: 30, cd: 600,  desc: "10 auto-clicks per second for 30s" },
+  "Double Deeps": { dur: 30, cd: 600,  desc: "Double DPS for 30s" },
+  "Coin Drop":    { dur: 30, cd: 600,  desc: "Double gold for 30s" },
+  "Refresh":      { dur: 0,  cd: 3600, desc: "Reset your other skills' cooldowns" },
 };
 
 export const ANC_DEFS = {
-  "Ancient of Might":   { desc: l => `+${25 * l}% DPS`, next: "+25% DPS" },
-  "Ancient of Greed":   { desc: l => `+${25 * l}% gold`, next: "+25% gold" },
-  "Ancient of Time":    { desc: l => `+${3 * l}s boss timer`, next: "+3s boss timer", max: 10 },
-  "Ancient of Souls":   { desc: l => `+${10 * l}% souls from ascending, +${l}% DPS per unspent soul`, next: "+10% souls, +1% per soul" },
-  "Ancient of Fingers": { desc: l => `+${50 * l}% click damage, clicks also deal ${l}% of DPS`, next: "+50% click, +1% DPS per click" },
+  "Lord of Might":   { desc: l => `+${25 * l}% DPS`, next: "+25% DPS" },
+  "Lord of Greed":   { desc: l => `+${25 * l}% gold`, next: "+25% gold" },
+  "Lord of Time":    { desc: l => `+${3 * l}s boss timer`, next: "+3s boss timer", max: 10 },
+  "Lord of Echoes":  { desc: l => `+${10 * l}% echoes from ascending, +${l}% DPS per unspent echo`, next: "+10% echoes, +1% per echo" },
+  "Lord of Fingers": { desc: l => `+${50 * l}% click damage, clicks also deal ${l}% of DPS`, next: "+50% click, +1% DPS per click" },
 };
 
 // One line per hero, same order as heroTiers (Pip first).
@@ -57,7 +57,7 @@ export const HERO_BIO = [
 ];
 
 export const PROG_HERO = "Progressive Hero";
-export const PROG_ANC = "Progressive Ancient";
+export const PROG_ANC = "Progressive Lord";
 
 // The clock is swappable so the balance bot can run hours of game time in seconds.
 export const CLOCK = { now: () => Date.now() };
