@@ -14,6 +14,28 @@ class TestLongGame(ClickipelagoTestBase):
     options = {"goal_zone": 250}
 
 
+class TestBossZonesOnly(ClickipelagoTestBase):
+    options = {"zone_check_interval": 5}
+
+    def test_only_boss_zones_are_checks(self) -> None:
+        zones = {loc.name for loc in self.multiworld.get_locations(self.player) if loc.name.startswith("Clear Zone")}
+        self.assertEqual(zones, {data.zone_location(z) for z in range(5, 100, 5)})
+
+
+class TestBossZonesOnlyLongGame(ClickipelagoTestBase):
+    options = {"goal_zone": 250, "zone_check_interval": 5}
+
+
+class TestIntervalLoweredWhenTooFewChecks(ClickipelagoTestBase):
+    options = {"zone_check_interval": 5, "hero_milestones": False, "ascension_checks": False}
+
+    def test_interval_lowered(self) -> None:
+        interval = self.world.options.zone_check_interval.value
+        self.assertLess(interval, 5)
+        self.assertTrue(data.has_room(100, interval, False, False))
+        self.assertFalse(data.has_room(100, interval + 1, False, False), "lowered further than needed")
+
+
 class TestGateLogic(ClickipelagoTestBase):
     options = {"goal_zone": 50}
 

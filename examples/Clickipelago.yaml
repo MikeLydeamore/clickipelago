@@ -7,6 +7,9 @@ Clickipelago:
   # after zone 120 the areas loop as harder versions. Hosts may cap this (max_goal_zone in host.yaml, default 250).
   # Rough play time with some clicking: 30 ~ 10 min, 50 ~ 45 min, 100 ~ 2-3 h, 250 ~ 4-5 h, 500 ~ 6+ h, 1000 ~ 17+ h
   goal_zone: 100
+  # Clearing every Nth zone is a check: 1 = every zone, 5 = only boss zones.
+  # Lowered automatically if too few checks would be left to hold the items you need
+  zone_check_interval: 1
   # Checks for getting heroes to level 25 / 100 / 200
   hero_milestones: true
   # Checks for ascending after reaching zone 30, 50, 70, 90, 110, then every 50 zones

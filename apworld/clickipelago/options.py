@@ -15,6 +15,17 @@ class GoalZone(Range):
     default = 100
 
 
+class ZoneCheckInterval(Range):
+    """How often clearing a zone is a check. 1 = every zone, 5 = only boss zones (every 5th zone).
+    Higher numbers mean fewer checks and less filler: at goal zone 100, 1 gives 99 zone checks and 5 gives 19.
+    If too few checks would be left to hold the items you need (for example 5 with hero milestones off),
+    this is lowered until they fit."""
+    display_name = "Zone Check Interval"
+    range_start = 1
+    range_end = 5
+    default = 1
+
+
 class HeroMilestones(Toggle):
     """Add checks for getting heroes to level 25, 100 and 200."""
     display_name = "Hero Milestones"
@@ -38,6 +49,7 @@ class TrapChance(Range):
 @dataclass
 class ClickipelagoOptions(PerGameCommonOptions):
     goal_zone: GoalZone
+    zone_check_interval: ZoneCheckInterval
     hero_milestones: HeroMilestones
     ascension_checks: AscensionChecks
     trap_chance: TrapChance

@@ -13,7 +13,7 @@ beat a boss every 5 zones, and ascend for Hero Echoes.
 - Filler: Bags of Gold, Hero Echoes, permanent DPS Boosts, and optional traps.
 
 ## What are the checks?
-Clearing each zone, getting heroes to level 25/100/200, and ascending after reaching zone 30/50/70/90/110 and every 50 zones after.
+Clearing zones (every zone by default; `zone_check_interval` can thin this out to boss zones only), getting heroes to level 25/100/200, and ascending after reaching zone 30/50/70/90/110 and every 50 zones after.
 
 ## Logic
 Each area expects its gate, the heroes scheduled up to that zone, and (from zone 61 on) the Lords scheduled up to that zone.

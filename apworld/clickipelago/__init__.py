@@ -59,6 +59,16 @@ class ClickipelagoWorld(World):
                             f"this host's max_goal_zone ({cap}); lowering it to {cap}.")
             self.options.goal_zone.value = cap
 
+        wanted = interval = self.options.zone_check_interval.value
+        while interval > 1 and not data.has_room(self.options.goal_zone.value, interval,
+                                                 bool(self.options.hero_milestones),
+                                                 bool(self.options.ascension_checks)):
+            interval -= 1
+        if interval != wanted:
+            logging.warning(f"Clickipelago: {self.player_name}'s zone_check_interval {wanted} leaves too few checks "
+                            f"for the items needed; lowering it to {interval}.")
+            self.options.zone_check_interval.value = interval
+
     @property
     def bands(self) -> int:
         return (self.options.goal_zone.value + 9) // 10
@@ -91,25 +101,11 @@ class ClickipelagoWorld(World):
                 loc.access_rule = rule
             region.locations.append(loc)
 
-        for z in range(1, goal):
-            add(regions[data.band_of_zone(z)], data.zone_location(z))
-
-        if self.options.hero_milestones:
-            for lvl in data.STARTER_LEVELS:
-                band = data.hero_milestone_band(-1, lvl)
-                if band < self.bands:
-                    add(regions[band], data.hero_location(data.STARTER_HERO, lvl))
-            for i, hero in enumerate(data.HEROES):
-                for lvl in data.HERO_LEVELS:
-                    band = data.hero_milestone_band(i, lvl)
-                    if band < self.bands:
-                        add(regions[band], data.hero_location(hero, lvl),
-                            lambda state, n=i + 1: state.has(data.PROG_HERO, p, n))
-
-        if self.options.ascension_checks:
-            for z in data.ASCENSION_ZONES:
-                if z < goal:
-                    add(regions[data.band_of_zone(z)], data.ascend_location(z))
+        for name, band, heroes in data.locations_for(goal, self.options.zone_check_interval.value,
+                                                     bool(self.options.hero_milestones),
+                                                     bool(self.options.ascension_checks)):
+            add(regions[band], name,
+                (lambda state, n=heroes: state.has(data.PROG_HERO, p, n)) if heroes else None)
 
         victory = ClickipelagoLocation(p, f"Defeat the Zone {goal} Boss", None, regions[-1])
         victory.place_locked_item(ClickipelagoItem("Victory", ItemClassification.progression, None, p))
@@ -152,6 +148,7 @@ class ClickipelagoWorld(World):
     def fill_slot_data(self) -> Mapping[str, Any]:
         return {
             "goal_zone": self.options.goal_zone.value,
+            "zone_check_interval": self.options.zone_check_interval.value,
             "hero_milestones": bool(self.options.hero_milestones.value),
             "ascension_checks": bool(self.options.ascension_checks.value),
             "world_version": "0.3.0",

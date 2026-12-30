@@ -1,4 +1,5 @@
 """Shared static data for Clickipelago. The browser client is built from this file, so ids always match."""
+from collections import Counter
 
 BASE_ID = 7_340_000
 
@@ -89,3 +90,34 @@ def heroes_needed(band: int) -> int:
 def ancients_needed(band: int) -> int:
     first_zone = band * 10 + 1
     return sum(1 for z in ANCIENT_ZONES if z <= first_zone)
+
+
+def items_needed(band: int) -> int:
+    """Progression items logic expects before entering a band: gates, heroes and Lords."""
+    return band + heroes_needed(band) + ancients_needed(band)
+
+
+def locations_for(goal: int, zone_interval: int, hero_milestones: bool,
+                  ascension_checks: bool) -> list[tuple[str, int, int]]:
+    """Every check for these options, as (name, band, Progressive Heroes needed on top of the band's own rule)."""
+    bands = band_of_zone(goal) + 1
+    locs = [(zone_location(z), band_of_zone(z), 0) for z in range(zone_interval, goal, zone_interval)]
+    if hero_milestones:
+        locs += [(hero_location(STARTER_HERO, lvl), hero_milestone_band(-1, lvl), 0) for lvl in STARTER_LEVELS]
+        locs += [(hero_location(hero, lvl), hero_milestone_band(i, lvl), i + 1)
+                 for i, hero in enumerate(HEROES) for lvl in HERO_LEVELS]
+    if ascension_checks:
+        locs += [(ascend_location(z), band_of_zone(z), 0) for z in ASCENSION_ZONES if z < goal]
+    return [loc for loc in locs if loc[1] < bands]
+
+
+def has_room(goal: int, zone_interval: int, hero_milestones: bool, ascension_checks: bool) -> bool:
+    """Whether the checks before each Zone Gate can hold all the items needed to pass it, so that the world
+    is beatable even on its own. One check must be left spare: with none, Archipelago's fill often gets stuck."""
+    per_band = Counter(band for _, band, _ in locations_for(goal, zone_interval, hero_milestones, ascension_checks))
+    room = 0
+    for band in range(band_of_zone(goal)):
+        room += per_band[band]
+        if room <= items_needed(band + 1):
+            return False
+    return True
