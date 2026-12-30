@@ -1,0 +1,6 @@
+node_modules/
+__pycache__/
+client/js/data.generated.js
+dist/
+ARCHITECTURE.md
+REVIEW_GUIDE.md
