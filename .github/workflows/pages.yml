@@ -1,0 +1,65 @@
+# Builds the game and the apworld, runs the checks, and publishes the game to GitHub Pages.
+# One-time setup: repo Settings -> Pages -> Source: "GitHub Actions".
+name: Build and deploy
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22", cache: npm }
+      - run: npm ci
+      - run: npm run lint
+      - run: python3 client/build.py
+      - run: python3 tools/package_apworld.py
+      - name: Assemble site
+        run: |
+          mkdir -p _site
+          cp dist/clickipelago.html _site/index.html
+          cp dist/clickipelago.html dist/clickipelago.apworld _site/
+          cp examples/Clickipelago.yaml _site/
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: _site }
+
+  apworld-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Run tests inside an Archipelago checkout
+        run: |
+          git clone --depth 1 https://github.com/ArchipelagoMW/Archipelago.git ap
+          cp -r apworld/clickipelago ap/worlds/
+          cd ap
+          pip install -r requirements.txt pytest
+          SKIP_REQUIREMENTS_UPDATE=1 python -m pytest -q worlds/clickipelago/test
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: [build, apworld-tests]
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
